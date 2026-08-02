@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Secure QR Generator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    padding:40px;
+    border-radius:25px;
+    width:350px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.5);
+}
+
+h1{
+    color:white;
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    font-size:14px;
+}
+
+input[type="file"]{
+    background:white;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+    background:linear-gradient(45deg,#ff416c,#ff4b2b);
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 10px 20px rgba(0,0,0,0.4);
+}
+
+#qrcode{
+    margin-top:25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Secure QR Generator</h1>
+
+    <input type="text" id="textInput" placeholder="Write Text Here">
+    <input type="file" id="imageInput">
+    <button onclick="generateQR()">Generate Secure QR</button>
+
+    <div id="qrcode"></div>
+</div>
+
+<script>
+function generateQR(){
+    let text = document.getElementById("textInput").value;
+    let file = document.getElementById("imageInput").files[0];
+
+    if(!text && !file){
+        alert("Please enter text or upload image");
+        return;
+    }
+
+    document.getElementById("qrcode").innerHTML = "";
+
+    if(file){
+        let reader = new FileReader();
+        reader.onload = function(e){
+            new QRCode(document.getElementById("qrcode"), {
+                text: e.target.result,
+                width: 200,
+                height: 200
+            });
+        }
+        reader.readAsDataURL(file);
+    }else{
+        new QRCode(document.getElementById("qrcode"), {
+            text: text,
+            width: 200,
+            height: 200
+        });
+    }
+}
+</script>
+
+</body>
+</html>
